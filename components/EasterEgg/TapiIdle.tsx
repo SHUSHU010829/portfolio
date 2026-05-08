@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
+import { usePathname } from 'next/navigation'
 import { useIdle } from '@/hooks/useIdle'
 import { useIsDesktop } from '@/hooks/useIsDesktop'
 import { events } from '@/lib/analytics'
@@ -15,9 +16,13 @@ const TapiCanvas = dynamic(() => import('./TapiCanvas').then(m => ({ default: m.
 const IDLE_TIMEOUT = 30_000 // 30 seconds
 
 export function TapiIdle() {
+  const pathname = usePathname()
   const isIdle = useIdle(IDLE_TIMEOUT)
   const isDesktop = useIsDesktop()
   const prefersReducedMotion = useReducedMotion()
+
+  // /sudo 已有 3D 狗，不重複出現
+  if (pathname === '/sudo') return null
   const [forceShow, setForceShow] = useState(false)
   const [hasShown, setHasShown] = useState(false)
 

@@ -13,11 +13,14 @@ export function Physics404() {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    const W = Math.min(window.innerWidth - 80, 500)
-    const H = 220
+    const dpr = window.devicePixelRatio || 1
+    const W = Math.min(window.innerWidth - 40, 700)
+    const H = 340
 
-    canvas.width = W
-    canvas.height = H
+    canvas.style.width = `${W}px`
+    canvas.style.height = `${H}px`
+    canvas.width = W * dpr
+    canvas.height = H * dpr
 
     const engine = Matter.Engine.create({ gravity: { y: 1.2 } })
     engineRef.current = engine
@@ -32,6 +35,8 @@ export function Physics404() {
         background: 'transparent',
       },
     })
+
+    render.context.scale(dpr, dpr)
 
     // Floor
     const floor = Matter.Bodies.rectangle(W / 2, H + 25, W * 2, 50, {
@@ -89,7 +94,7 @@ export function Physics404() {
         ctx.save()
         ctx.translate(body.position.x, body.position.y)
         ctx.rotate(body.angle)
-        ctx.font = 'bold 52px monospace'
+        ctx.font = 'bold 56px ui-monospace, monospace'
         ctx.fillStyle = 'oklch(0.78 0.18 155)'
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'

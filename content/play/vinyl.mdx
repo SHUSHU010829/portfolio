@@ -43,10 +43,6 @@ The rotation lives in a single `@keyframes spin` rule. Toggling `animation-play-
 - **Instant state change** — CSS transitions handle the resume smoothly
 - **`prefers-reduced-motion`** — one media query disables the entire animation
 
-## Try It
-
-Use the toggle below to play and pause the vinyl.
-
 ## Reflection
 
 The interesting part was discovering that `animation-play-state: paused` preserves the current rotation angle — so resuming doesn't snap back to 0°. The browser keeps the animation position in memory.

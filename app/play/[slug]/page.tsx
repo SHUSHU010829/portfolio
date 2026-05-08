@@ -7,6 +7,7 @@ import Footer from '@/components/footer'
 import { TerminalPrompt } from '@/components/terminal/TerminalPrompt'
 import { TerminalCursor } from '@/components/terminal/TerminalCursor'
 import { MetaBar } from '@/components/play/MetaBar'
+import { PlaygroundRenderer } from '@/components/play/PlaygroundRenderer'
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -83,6 +84,9 @@ export default async function PlayDetailPage({ params }: PageProps) {
             stack={meta.stack}
           />
         </div>
+
+        {/* Experiment-specific interactive playground */}
+        <PlaygroundRenderer slug={slug} />
 
         {/* MDX content */}
         <article className="prose-none max-w-none">

@@ -64,6 +64,30 @@ export function buildCommands(router: { push: (href: string) => void }): Command
       keywords: ['stream', 'twitch', 'discord', 'live'],
       action: () => router.push('/stream'),
     },
+    {
+      id: 'nav-work-relianz',
+      label: '$ cat relianz.md',
+      description: 'Relianz design system case study',
+      category: 'Navigation',
+      keywords: ['relianz', 'design system', 'case study'],
+      action: () => router.push('/work/relianz'),
+    },
+    {
+      id: 'nav-work-dailyval',
+      label: '$ cat dailyval.md',
+      description: 'DailyVal social app case study',
+      category: 'Navigation',
+      keywords: ['dailyval', 'valorant', 'ios', 'cloudkit'],
+      action: () => router.push('/work/dailyval'),
+    },
+    {
+      id: 'nav-work-softmobile',
+      label: '$ cat softmobile.md',
+      description: 'SoftMobile internship case study',
+      category: 'Navigation',
+      keywords: ['softmobile', 'intern', 'react native', 'mobile'],
+      action: () => router.push('/work/softmobile'),
+    },
 
     // Actions
     {
@@ -115,6 +139,27 @@ export function buildCommands(router: { push: (href: string) => void }): Command
 
     // System
     {
+      id: 'sys-whoami',
+      label: '$ whoami',
+      description: 'Go to about page',
+      category: 'System',
+      keywords: ['whoami', 'about', 'bio', 'me'],
+      action: () => router.push('/about'),
+    },
+    {
+      id: 'sys-help',
+      label: '$ man shuyuan',
+      description: 'List all available commands',
+      category: 'System',
+      keywords: ['help', 'man', 'commands', 'list'],
+      action: () => {
+        // open command palette — already open if this runs, so just a no-op hint
+        // real effect: user sees all commands by clearing the input
+        const input = document.querySelector<HTMLInputElement>('[cmdk-input]')
+        if (input) { input.value = ''; input.dispatchEvent(new Event('input', { bubbles: true })) }
+      },
+    },
+    {
       id: 'sys-copy-url',
       label: '$ clipboard --copy-url',
       description: 'Copy current page URL',
@@ -123,16 +168,6 @@ export function buildCommands(router: { push: (href: string) => void }): Command
       action: () => navigator.clipboard.writeText(window.location.href),
     },
 
-    // Easter egg
-    {
-      id: 'easter-sudo',
-      label: '$ sudo make me a sandwich',
-      description: '🥪',
-      category: 'Easter',
-      hidden: true,
-      keywords: ['sudo', 'sandwich', 'easter'],
-      action: () => alert('What? Make it yourself.'),
-    },
     {
       id: 'easter-sudo-room',
       label: '$ sudo enter_space/',

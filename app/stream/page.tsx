@@ -2,106 +2,60 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import { TerminalPrompt } from '@/components/terminal/TerminalPrompt'
-import { DiscordWidget } from './DiscordWidget'
-import { cn } from '@/lib/utils'
+import { TerminalCursor } from '@/components/terminal/TerminalCursor'
+import { LiveBadge } from '@/components/stream/LiveBadge'
+import { SpotifyNowPlaying } from '@/components/stream/SpotifyNowPlaying'
+import { DiscordWidget } from '@/components/stream/DiscordWidget'
+import { TwitchSection } from '@/components/stream/TwitchSection'
+import { getTwitchStatus, getSpotifyStatus } from '@/lib/stream'
 
 export const metadata: Metadata = {
   title: 'Stream',
-  description: 'Twitch live status and Discord community for Shuyuan.',
+  description: 'Live stream status, Discord community, and what I\'m listening to right now.',
   openGraph: {
     title: '$ cd /stream — shu/dev',
-    description: 'Live stream status and Discord community.',
+    description: 'Twitch live status, Discord community, and now playing.',
   },
 }
 
-type TwitchData = {
-  isLive: boolean
-  stream: {
-    title: string
-    game_name: string
-    viewer_count: number
-    started_at: string
-    thumbnail_url: string
-  } | null
-}
-
-async function getTwitchStatus(): Promise<TwitchData> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL ?? 'https://shuyuan.tw'}/api/twitch`, {
-      next: { revalidate: 60 },
-    })
-    return res.json()
-  } catch {
-    return { isLive: false, stream: null }
-  }
-}
-
 export default async function StreamPage() {
-  const twitch = await getTwitchStatus()
-  const discordInvite = process.env.DISCORD_INVITE_URL ?? '#'
+  const [twitch, spotify] = await Promise.all([
+    getTwitchStatus(),
+    getSpotifyStatus(),
+  ])
+
+  const twitchHandle = process.env.TWITCH_LOGIN ?? 'shuyuandev'
+  const discordGuildId = process.env.DISCORD_GUILD_ID
+  const discordInvite = process.env.DISCORD_INVITE_URL ?? 'https://discord.gg/shuyuan'
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
       <Navbar />
-      <main className="flex flex-col gap-10 px-10 pb-10 pt-10">
+
+      <main className="flex flex-col gap-12 px-10 pb-16 pt-10 max-w-2xl">
         <TerminalPrompt className="text-sm text-fg-muted">
           cd /stream
         </TerminalPrompt>
 
+        {/* Live status */}
+        <LiveBadge isLive={twitch.isLive} stream={twitch.stream} />
+
+        {/* Spotify now playing — hidden when not playing */}
+        <SpotifyNowPlaying data={spotify} />
+
         {/* Twitch section */}
-        <section aria-label="Twitch live status" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// twitch</h2>
+        <TwitchSection handle={twitchHandle} />
 
-          <div className="flex items-start gap-4 border border-border bg-bg-elevated p-6">
-            {/* Status dot */}
-            <div className="mt-0.5">
-              <span
-                className={cn(
-                  'block h-2.5 w-2.5 rounded-full',
-                  twitch.isLive
-                    ? 'bg-accent animate-pulse'
-                    : 'bg-fg-subtle',
-                )}
-                aria-hidden="true"
-              />
-            </div>
+        <hr className="border-border" />
 
-            <div className="flex flex-col gap-1">
-              <p className="font-mono text-sm font-semibold text-fg">
-                {twitch.isLive ? 'LIVE on Twitch' : 'Offline'}
-              </p>
+        {/* Discord — client component for live member count */}
+        <DiscordWidget guildId={discordGuildId} inviteUrl={discordInvite} />
 
-              {twitch.isLive && twitch.stream ? (
-                <div className="flex flex-col gap-1">
-                  <p className="font-mono text-xs text-fg-muted">{twitch.stream.title}</p>
-                  <p className="font-mono text-xs text-fg-subtle">
-                    {twitch.stream.game_name} · {twitch.stream.viewer_count} viewers
-                  </p>
-                </div>
-              ) : (
-                <p className="font-mono text-xs text-fg-subtle">
-                  Not streaming right now.
-                </p>
-              )}
-
-              <a
-                href="https://twitch.tv/shuyuandev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 font-mono text-xs text-accent hover:text-accent-hover transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg"
-              >
-                twitch.tv/shuyuandev →
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Discord section */}
-        <section aria-label="Discord community" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// discord</h2>
-          <DiscordWidget inviteUrl={discordInvite} />
-        </section>
+        <p className="font-mono text-sm text-fg-muted">
+          $ <TerminalCursor />
+        </p>
       </main>
+
       <Footer />
     </div>
   )

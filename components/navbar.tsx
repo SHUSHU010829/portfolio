@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { NowPlaying } from "@/components/ui/now-playing";
 import { ResumeDownload } from "@/components/ui/resume-download";
@@ -10,9 +11,9 @@ export default function Navbar() {
 
   return (
     <nav className="flex h-16 items-center justify-between px-4 sm:px-10">
-      <h1 className="shrink-0 font-primary text-base font-semibold text-primary">
+      <Link href="/" className="shrink-0 font-primary text-base font-semibold text-primary hover:text-accent transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm">
         $ shu/dev
-      </h1>
+      </Link>
       <div className="flex min-w-0 items-center gap-4">
         <NowPlaying />
         <ResumeDownload />

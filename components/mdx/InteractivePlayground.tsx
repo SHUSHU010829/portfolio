@@ -48,9 +48,9 @@ export function InteractivePlayground({ controls, children, className }: Interac
         {controls.map(control => (
           <label
             key={control.label}
-            className="flex items-center justify-between gap-4 font-mono text-xs"
+            className="flex items-center gap-4 font-mono text-xs"
           >
-            <span className="text-fg-muted">{control.label}</span>
+            <span className="w-24 shrink-0 text-fg-muted">{control.label}</span>
 
             {control.type === 'switch' ? (
               <button
@@ -58,7 +58,7 @@ export function InteractivePlayground({ controls, children, className }: Interac
                 aria-checked={values[control.label] as boolean}
                 onClick={() => setValue(control.label, !(values[control.label] as boolean))}
                 className={cn(
-                  'relative h-5 w-9 rounded-full border transition-colors duration-fast',
+                  'relative h-5 w-10 rounded-full border transition-colors duration-fast',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg',
                   values[control.label]
                     ? 'border-accent bg-accent-dim'
@@ -67,10 +67,10 @@ export function InteractivePlayground({ controls, children, className }: Interac
               >
                 <span
                   className={cn(
-                    'absolute top-0.5 h-3.5 w-3.5 rounded-full transition-transform duration-fast',
+                    'absolute top-[3px] left-[3px] h-3.5 w-3.5 rounded-full transition-transform duration-fast',
                     values[control.label]
                       ? 'translate-x-[18px] bg-accent'
-                      : 'translate-x-0.5 bg-fg-subtle',
+                      : 'bg-fg-subtle',
                   )}
                 />
               </button>
