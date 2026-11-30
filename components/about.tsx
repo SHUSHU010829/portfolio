@@ -1,3 +1,8 @@
+import resumeData from "@/data/resume.json";
+import type { ResumeData } from "@/types/resume";
+
+const data = resumeData as ResumeData;
+
 export default function About() {
   return (
     <section className="flex w-full flex-col gap-4">
@@ -9,9 +14,7 @@ export default function About() {
           $ whoami
         </h4>
         <p className="font-secondary text-sm leading-relaxed text-muted-foreground">
-          Passionate developer focused on creating elegant solutions to complex
-          problems. I specialize in full-stack development with a keen eye for
-          design and user experience.
+          {data.summary}
         </p>
 
       </div>

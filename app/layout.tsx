@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     template: '%s | shu/dev',
     default: 'shu/dev',
   },
-  description: 'Frontend Engineer — shuyuan.tw',
+  description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
   metadataBase: new URL('https://shuyuan.tw'),
   openGraph: {
     title: 'shu/dev',
-    description: 'Frontend Engineer — shuyuan.tw',
+    description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
     url: 'https://shuyuan.tw',
     siteName: 'shu/dev',
     locale: 'zh_TW',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'shu/dev',
-    description: 'Frontend Engineer — shuyuan.tw',
+    description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
   },
 }
 
@@ -54,7 +54,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Shuyuan Chuang',
   url: 'https://shuyuan.tw',
-  jobTitle: 'Frontend Engineer',
+  jobTitle: 'Frontend Engineer (UI/UX)',
   sameAs: [
     'https://github.com/SHUSHU010829',
     'https://linkedin.com/in/shuyuanchuang',

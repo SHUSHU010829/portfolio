@@ -210,6 +210,44 @@
 }
 
 // =============================================================================
+// PROJECTS
+// =============================================================================
+
+#let resume-projects = resume.projects.filter(p => p.showOnResume)
+
+#if resume-projects.len() > 0 {
+  section("Projects")
+
+  for (i, project) in resume-projects.enumerate() {
+    if i > 0 { v(8pt) }
+
+    let date = if project.startDate != none {
+      format-date-range(project.startDate, project.endDate)
+    } else { [] }
+
+    entry-header(project.name, date)
+
+    // Show the description line only when it isn't already the first bullet
+    let features = project.at("features", default: ())
+    if not features.contains(project.description) {
+      v(2pt)
+      text(size: 9pt, fill: color-muted, style: "italic", project.description)
+    }
+
+    v(4pt)
+
+    for feature in features {
+      bullet(feature)
+    }
+
+    let tech = project.technologies.flatten()
+    if tech.len() > 0 {
+      bullet([Tech: #tech.join(", ")])
+    }
+  }
+}
+
+// =============================================================================
 // EDUCATION
 // =============================================================================
 

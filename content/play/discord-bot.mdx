@@ -1,38 +1,46 @@
 ---
 slug: discord-bot
-title: "Discord Valorant Bot"
-subtitle: "A slash-command bot for match tracking and rank display"
-duration: "1 week"
-year: "2023"
-stack: ["Node.js", "discord.js", "Riot API", "TypeScript"]
-difficulty: "intermediate"
+title: "BiBi Bot"
+subtitle: "A multi-purpose Discord bot for a 300+ member community"
+duration: "Nearly 2 years, ongoing"
+year: "ongoing"
+stack: ["Node.js", "discord.js v14", "MongoDB", "Docker", "Next.js"]
+difficulty: "advanced"
 status: "published"
 previewMode: "video"
-description: "A Discord bot that pulls live Valorant rank data from the Riot API and posts match summaries into server channels via slash commands."
+description: "A multi-purpose Discord bot built for a 300+ member community — automated moderation, scheduled posts, and a full coin economy — running reliably for nearly two years."
 ---
 
 ## Context
 
-My gaming server wanted a way to check Valorant ranks without leaving Discord. The Riot API is public, discord.js is well-documented, and I had a weekend.
+BiBi Bot (逼逼機器人) runs a 300+ member Discord community. It started as a few utilities and grew into the server's backbone, running reliably for nearly two years.
+
+Links: [GitHub](https://github.com/SHUSHU010829/bibi-bot) · [Website](https://bibi.shushu.tw/)
 
 ## How It Works
 
-The bot listens for slash commands via the Discord Gateway. When `/rank @user` fires, it:
-1. Looks up the user's Riot account ID from a local SQLite map
-2. Fetches rank data from `api.henrikdev.xyz` (unofficial Riot API wrapper)
-3. Formats a rich embed with tier, RR, recent W/L streak
-4. Posts it back to the channel
+**Community management, automated**
+
+- Tickets, voting and review flows
+- Dynamic voice channels
+- Role management
+
+**Scheduled posts**
+
+- Free game deals
+- Twitch go-live alerts
+- Daily morning cards
+
+**Coin economy and gamification**
+
+A coin economy ties the server together: level check-ins, a stock market, mining, farming, world bosses, and guilds — all designed to keep members coming back.
 
 ## Technical Highlights
 
-- **Slash commands** registered via `REST.put()` at startup — updates propagate within minutes
-- **Rate limiting** — exponential backoff on Riot API 429s with a 5-minute cache per player
-- **Error handling** — all slash commands catch unknown Riot accounts and respond with a terminal-style error embed
+- **discord.js v14** on Node.js, with MongoDB for persistent state (balances, levels, guilds)
+- **Docker** for deployment
+- **Next.js** for the bot's website and documentation
 
 ## Results
 
-Running in 1 server, ~20 active users. Zero crashes over 6 months of uptime (hosted on Railway).
-
-## Reflection
-
-The Riot API's rate limits are genuinely painful. Caching was more important than the actual bot logic.
+Nearly two years of reliable uptime serving a 300+ member community.

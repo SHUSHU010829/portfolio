@@ -41,7 +41,7 @@ export default function SecretPage() {
         </ul>
 
         <p className="font-mono text-xs text-fg-subtle border-t border-border pt-6">
-          // discoveries are stored locally in your browser — no tracking
+          {'// discoveries are stored locally in your browser — no tracking'}
         </p>
       </main>
       <Footer />

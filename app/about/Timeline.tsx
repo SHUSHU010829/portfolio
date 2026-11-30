@@ -6,27 +6,32 @@ import { cn } from '@/lib/utils'
 
 const EVENTS = [
   {
+    year: '2019',
+    label: 'Feng Chia University',
+    desc: 'Started B.S. in Information Engineering and Computer Science.',
+  },
+  {
     year: '2020',
-    label: 'NCCU',
-    desc: 'Started Computer Science at National Chengchi University. First iOS app shipped.',
+    label: 'iOS Club',
+    desc: 'Vice President & Social Media Manager. Community reach 13,000+, events with 300+ participants.',
   },
   {
     year: '2022',
     label: 'SoftMobile',
     href: '/work/softmobile',
-    desc: 'iOS engineer internship. Shipped features to 50K+ users.',
+    desc: 'Frontend intern. React + React Native; offered a full-time position at the end.',
   },
   {
     year: '2023',
     label: 'Relianz',
     href: '/work/relianz',
-    desc: 'Frontend contractor. Built full design system from scratch.',
+    desc: 'Sole frontend engineer. Two B2B SaaS products from 0 to 1, 600+ business clients.',
   },
   {
     year: '2025',
     label: 'DailyVal',
     href: '/work/dailyval',
-    desc: 'Full-stack web + iOS contractor. Apple CloudKit meets Next.js.',
+    desc: 'Sole web engineer for a 1M+ download Valorant iOS app. Apple CloudKit meets Next.js.',
   },
   {
     year: '2026',

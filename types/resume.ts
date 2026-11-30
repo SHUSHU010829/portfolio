@@ -54,8 +54,10 @@ export interface ProjectEntry {
   id: string;
   name: string;
   url?: string;
-  /** ISO format YYYY-MM */
-  startDate: string;
+  /** Secondary link (e.g. product website when `url` points to GitHub) */
+  website?: string;
+  /** ISO format YYYY-MM, or null when the resume lists no date */
+  startDate: string | null;
   endDate: string | null;
   tagline?: string;
   description: string;

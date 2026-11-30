@@ -15,7 +15,7 @@ export function PlaygroundRenderer({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-mono text-xs text-fg-subtle">// live preview</p>
+      <p className="font-mono text-xs text-fg-subtle">{'// live preview'}</p>
       <Playground />
     </div>
   )

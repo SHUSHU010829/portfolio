@@ -4,18 +4,18 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 
 const TOOLS = [
-  { name: 'TypeScript', icon: 'TS', color: '#3178C6' },
-  { name: 'React',      icon: '⚛',  color: '#61DAFB' },
-  { name: 'Next.js',   icon: '▲',  color: '#ffffff' },
-  { name: 'Tailwind',  icon: '~',  color: '#06B6D4' },
-  { name: 'Three.js',  icon: '3D', color: '#049EF4' },
-  { name: 'Figma',     icon: 'F',  color: '#F24E1E' },
-  { name: 'Vercel',    icon: '▲',  color: '#cccccc' },
-  { name: 'Swift',     icon: 'S',  color: '#F05138' },
-  { name: 'Node.js',   icon: '⬡',  color: '#68A063' },
-  { name: 'PostgreSQL',icon: '🐘', color: '#336791' },
-  { name: 'Git',       icon: '⎇',  color: '#F05032' },
-  { name: 'Motion',    icon: '~',  color: '#8b5cf6' },
+  { name: 'TypeScript',   icon: 'TS', color: '#3178C6' },
+  { name: 'React',        icon: '⚛',  color: '#61DAFB' },
+  { name: 'Next.js',      icon: '▲',  color: '#ffffff' },
+  { name: 'Tailwind',     icon: '~',  color: '#06B6D4' },
+  { name: 'Go',           icon: 'Go', color: '#00ADD8' },
+  { name: 'MySQL',        icon: '⛁',  color: '#4479A1' },
+  { name: 'Figma',        icon: 'F',  color: '#F24E1E' },
+  { name: 'React Native', icon: '⚛',  color: '#61DAFB' },
+  { name: 'Flutter',      icon: '◆',  color: '#02569B' },
+  { name: 'Node.js',      icon: '⬡',  color: '#68A063' },
+  { name: 'Git',          icon: '⎇',  color: '#F05032' },
+  { name: 'Three.js',     icon: '3D', color: '#049EF4' },
 ]
 
 type Tilt = { rotateX: number; rotateY: number }

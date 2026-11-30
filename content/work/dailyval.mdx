@@ -1,21 +1,21 @@
 ---
 slug: dailyval
-title: "DailyVal Social"
-subtitle: "iOS-native social platform with Apple CloudKit backend"
-role: "Contractor / Full-stack"
-year: "2025"
+title: "DailyVal Web"
+subtitle: "social.dailyval.com and dailyval.com for a 1M+ download iOS app"
+role: "Sole Web Engineer"
+year: "2025–now"
 status: "published"
 order: 2
 stack: ["Next.js", "TypeScript", "Apple CloudKit", "Tailwind CSS", "Radix UI"]
 coverImage: "/images/dailyval/cover.png"
-description: "A modern social platform built for the Valorant community, powered by Apple's CloudKit as the backend storage solution."
+description: "Web development for DailyVal, a Valorant community iOS app with over 1 million downloads — a CloudKit-backed social site, then a rebuild of the brand website."
 ---
 
 ## Context
 
-DailyVal Social is a community platform for Valorant players, designed to live within the Apple ecosystem. The client wanted a web companion app that felt native — syncing with the iOS app via Apple CloudKit.
+DailyVal is a Valorant community iOS app with over 1 million downloads. The community lived entirely inside the native app; the goal was to extend it to the web while staying in sync with iOS via Apple CloudKit.
 
-My role: contractor responsible for the entire Next.js web frontend, from architecture to deployment.
+My role: I independently designed and built social.dailyval.com, from architecture to deployment. After that launch I was trusted to rebuild the brand website, dailyval.com, as well — and I'm the sole web engineer on both sites.
 
 ## Process
 
@@ -55,12 +55,13 @@ Used Intersection Observer API with `useInView` to trigger paginated CloudKit qu
 
 ## Results
 
-- Launched to Valorant community on schedule
+- Launched social.dailyval.com to the Valorant community on schedule
 - Zero CloudKit rate-limit incidents post-launch (careful batching of record fetches)
-- Bilingual interface supported from day one
+- i18n, infinite scroll, and dark mode across both sites
+- Trusted to rebuild dailyval.com after the first launch
 
 ## Reflection
 
-CloudKit is an unusual backend choice for a web app — Apple designed it for native contexts. If I were starting today I'd evaluate whether a more web-native backend (Supabase, PlanetScale) would reduce friction. That said, the CloudKit constraint was a client requirement, and the proxy architecture works well.
+CloudKit is an unusual backend choice for a web app — Apple designed it for native contexts. If I were starting today I'd evaluate whether a more web-native backend (Supabase, PlanetScale) would reduce friction. That said, CloudKit was a product requirement — the web had to share data with the iOS app, and the proxy architecture works well.
 
 The security catch was a valuable lesson: always audit what's in your JS bundle before deploy.

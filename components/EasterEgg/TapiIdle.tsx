@@ -21,8 +21,8 @@ export function TapiIdle() {
   const isDesktop = useIsDesktop()
   const prefersReducedMotion = useReducedMotion()
 
-  // /sudo 已有 3D 狗，不重複出現
-  if (pathname === '/sudo') return null
+  // /sudo 已有 3D 狗，不重複出現（hooks 必須在任何 early return 之前呼叫）
+  const isSudo = pathname === '/sudo'
   const [forceShow, setForceShow] = useState(false)
   const [hasShown, setHasShown] = useState(false)
 
@@ -36,7 +36,7 @@ export function TapiIdle() {
     return () => window.removeEventListener('tapi:force', handler)
   }, [])
 
-  const shouldShow = (isIdle && isDesktop) || forceShow
+  const shouldShow = !isSudo && ((isIdle && isDesktop) || forceShow)
 
   useEffect(() => {
     if (shouldShow && !hasShown) {
@@ -45,6 +45,7 @@ export function TapiIdle() {
     }
   }, [shouldShow, hasShown])
 
+  if (isSudo) return null
   if (!isDesktop && !forceShow) return null
   if (!shouldShow && !hasShown) return null
 

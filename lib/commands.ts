@@ -67,15 +67,15 @@ export function buildCommands(router: { push: (href: string) => void }): Command
     {
       id: 'nav-work-relianz',
       label: '$ cat relianz.md',
-      description: 'Relianz design system case study',
+      description: 'Relianz Easytax & company registration case study',
       category: 'Navigation',
-      keywords: ['relianz', 'design system', 'case study'],
+      keywords: ['relianz', 'easytax', 'saas', 'payment', 'case study'],
       action: () => router.push('/work/relianz'),
     },
     {
       id: 'nav-work-dailyval',
       label: '$ cat dailyval.md',
-      description: 'DailyVal social app case study',
+      description: 'DailyVal web case study',
       category: 'Navigation',
       keywords: ['dailyval', 'valorant', 'ios', 'cloudkit'],
       action: () => router.push('/work/dailyval'),
@@ -97,6 +97,14 @@ export function buildCommands(router: { push: (href: string) => void }): Command
       category: 'Actions',
       keywords: ['resume', 'cv', 'download'],
       action: () => window.open('/resume.pdf', '_blank'),
+    },
+    {
+      id: 'action-resume-zh',
+      label: '$ cat resume.zh.pdf',
+      description: 'Download resume (繁體中文)',
+      category: 'Actions',
+      keywords: ['resume', 'cv', 'download', 'chinese', 'zh', '履歷', '中文'],
+      action: () => window.open('/resume-zh.pdf', '_blank'),
     },
     {
       id: 'action-theme',

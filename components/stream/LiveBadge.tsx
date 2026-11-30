@@ -22,7 +22,7 @@ export function LiveBadge({ isLive, stream }: LiveBadgeProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="font-mono text-xs text-fg-subtle">// currently</h2>
+      <h2 className="font-mono text-xs text-fg-subtle">{'// currently'}</h2>
 
       <div className={cn(
         'flex items-center gap-3 rounded border p-4',
