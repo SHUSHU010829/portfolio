@@ -14,7 +14,7 @@ export function SpotifyNowPlaying({ data }: { data: SpotifyPayload }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="font-mono text-xs text-fg-subtle">// now playing</h2>
+      <h2 className="font-mono text-xs text-fg-subtle">{'// now playing'}</h2>
 
       <Link
         href={data.songUrl ?? '#'}

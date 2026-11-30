@@ -28,7 +28,7 @@ export default function AboutPage() {
 
         {/* Story */}
         <section aria-label="Story" className="flex flex-col gap-5">
-          <h2 className="font-mono text-xs text-fg-subtle">// story</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// story'}</h2>
 
           <div className="flex flex-col gap-4 font-mono text-sm leading-relaxed text-fg-muted">
             <p>
@@ -60,7 +60,7 @@ export default function AboutPage() {
 
         {/* Now */}
         <section aria-label="Now" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// now</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// now'}</h2>
           <p className="font-mono text-xs text-fg-subtle">
             last updated: {NOW_UPDATED}
           </p>
@@ -81,7 +81,7 @@ export default function AboutPage() {
 
         {/* How I Work */}
         <section aria-label="How I work" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// how i work</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// how i work'}</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {[
               {
@@ -111,13 +111,13 @@ export default function AboutPage() {
 
         {/* Toolbox */}
         <section id="toolbox" aria-label="Toolbox" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// toolbox</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// toolbox'}</h2>
           <Toolbox />
         </section>
 
         {/* Beyond Code */}
         <section aria-label="Beyond code" className="flex flex-col gap-4">
-          <h2 className="font-mono text-xs text-fg-subtle">// beyond code</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// beyond code'}</h2>
           <div className="flex flex-col gap-2 font-mono text-sm text-fg-muted">
             {[
               ['🎮', 'Valorant — peaked Diamond, currently Iron (long story)'],
@@ -135,13 +135,13 @@ export default function AboutPage() {
 
         {/* Timeline */}
         <section aria-label="Timeline" className="flex flex-col gap-6">
-          <h2 className="font-mono text-xs text-fg-subtle">// timeline</h2>
+          <h2 className="font-mono text-xs text-fg-subtle">{'// timeline'}</h2>
           <Timeline />
         </section>
 
         {/* Links */}
         <section aria-label="Links out" className="flex flex-col gap-3 border-t border-border pt-6">
-          <p className="font-mono text-xs text-fg-subtle">// see also</p>
+          <p className="font-mono text-xs text-fg-subtle">{'// see also'}</p>
           <div className="flex flex-wrap gap-4 font-mono text-sm">
             <Link href="/work" className="text-fg-muted hover:text-accent transition-colors duration-fast">
               → /work

@@ -52,7 +52,7 @@ export function DiscordWidget({ guildId, inviteUrl }: DiscordWidgetProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="font-mono text-xs text-fg-subtle">// discord community</h2>
+      <h2 className="font-mono text-xs text-fg-subtle">{'// discord community'}</h2>
 
       {/* member count + avatars */}
       {data && !error && (

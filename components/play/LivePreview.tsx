@@ -25,7 +25,7 @@ export function LivePreview({ mode, children, src, videoSrc, className }: LivePr
         )}
       >
         {children ?? (
-          <span className="font-mono text-xs text-fg-subtle">// preview placeholder</span>
+          <span className="font-mono text-xs text-fg-subtle">{'// preview placeholder'}</span>
         )}
       </div>
     )
@@ -66,7 +66,7 @@ export function LivePreview({ mode, children, src, videoSrc, className }: LivePr
         className,
       )}
     >
-      <span className="font-mono text-xs text-fg-subtle">// no preview available</span>
+      <span className="font-mono text-xs text-fg-subtle">{'// no preview available'}</span>
     </div>
   )
 }
