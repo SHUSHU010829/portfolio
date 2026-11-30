@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "meta": {
+    "version": "1.0",
+    "lastUpdated": "2026-11-30",
+    "note": "Traditional Chinese mirror of resume.json. Keep the shape and non-text fields in sync."
+  },
+  "basics": {
+    "name": "Shuyuan Chuang",
+    "nameZh": "莊舒媛",
+    "nickname": "SHUSHU",
+    "title": "前端工程師（UI/UX）",
+    "location": "台灣台北",
+    "locationTimezone": "Asia/Taipei",
+    "email": "shuyuan010829@gmail.com",
+    "portfolio": "https://www.shuyuan.tw",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "SHUSHU010829",
+        "url": "https://github.com/SHUSHU010829"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "shuyuanchuang",
+        "url": "https://www.linkedin.com/in/shuyuanchuang"
+      }
+    ]
+  },
+  "summary": "4 年前端經驗（含 1 年實習），近 3 年於 B2B SaaS 負責前端與 UI/UX，從 0 到 1 打造兩套產品，累計服務 600+ 家企業客戶。主力 React / Next.js，具 UI 設計背景且現職負責產品介面設計，能從需求、介面設計到上線一手完成；與執行長共同規劃產品方向、撰寫規格交付後端，也獨立完成訂閱金流後端（Go、MySQL）。",
+  "skills": [
+    {
+      "category": "前端",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS / SCSS"
+      ]
+    },
+    {
+      "category": "後端",
+      "items": [
+        "Go",
+        "MySQL",
+        "RESTful API"
+      ]
+    },
+    {
+      "category": "設計與產品",
+      "items": [
+        "Figma",
+        "UI/UX 設計",
+        "需求與規格撰寫"
+      ]
+    },
+    {
+      "category": "其他",
+      "items": [
+        "React Native",
+        "Flutter",
+        "Git",
+        "AI 輔助開發工具"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "relianz",
+      "company": "Relianz",
+      "companyZh": "友信創新",
+      "companyUrl": "https://relianz.tw/",
+      "logo": "/relianz.png",
+      "role": "前端工程師",
+      "employmentType": "全職",
+      "startDate": "2023-09",
+      "endDate": null,
+      "location": "台灣台北",
+      "showStatus": true,
+      "subtitle": "B2B SaaS 平台：工商登記與雲端會計（Easytax）｜工程團隊 2 人（前端、後端各 1），唯一前端",
+      "highlights": [
+        "從 0 到 1 打造兩套 SaaS 產品與對應後台，第二年起獨力負責全部前端開發與維運；累計服務 100+ 家 Easytax 企業與 500+ 家工商登記客戶，目前 70 家持續訂閱 Easytax",
+        "獨立完成訂閱金流，從 MySQL 資料庫、Go API 串接綠界 ECPay 到前端整合，讓 Easytax 轉為訂閱制營收產品，奠定公司由虧損轉為穩定營運的營收基礎",
+        "與執行長討論公司新產品與新計畫後，直接設計需求與介面、撰寫規格交付後端開發；公司後續產品線幾乎都依此流程產出",
+        "設計並實作稅務計算引擎，涵蓋憑證登錄、薪資單與勞報單，串接後續稅務申報流程，每月處理近萬張憑證",
+        "導入 AI 工具輔助撰寫規格、測試與重構；制定 design.md 開發規範讓後續開發穩定遵循規格，並依文件逐步局部重構既有系統"
+      ],
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Go",
+        "MySQL",
+        "ECPay",
+        "Figma"
+      ]
+    },
+    {
+      "id": "softmobile",
+      "company": "SoftMobile Technology Corporation",
+      "companyZh": "精誠科技",
+      "companyUrl": "https://www.softmobile.com.tw/",
+      "logo": "/softmobile.png",
+      "role": "前端實習生",
+      "employmentType": "實習",
+      "startDate": "2022-07",
+      "endDate": "2023-08",
+      "location": "台灣台北",
+      "showStatus": false,
+      "subtitle": null,
+      "highlights": [
+        "翻新舊版社群網站介面，開發藥物測驗系統，以及 2 個系統的帳號管理功能",
+        "以 React 與 React Native 建立 RWD 網站與跨平台 App 介面，使用 Redux 管理狀態、串接 RESTful API",
+        "實習結束獲轉正職邀請"
+      ],
+      "technologies": [
+        "React",
+        "React Native",
+        "Redux",
+        "RESTful API"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "dailyval-web",
+      "name": "DailyVal 網頁端",
+      "url": "https://dailyval.com/zh-TW",
+      "startDate": "2025-10",
+      "endDate": null,
+      "tagline": "百萬下載的 Valorant 社群 iOS App，負責網頁端開發",
+      "description": "百萬下載的 Valorant 社群 iOS App，負責網頁端開發",
+      "features": [
+        "獨立設計並完成 social.dailyval.com，以 Apple CloudKit 為資料後端，將原生 iOS 社群延伸至網頁",
+        "首個專案上線後，獲信任接手重新開發品牌官網 dailyval.com",
+        "身為唯一網頁工程師，實作 i18n 多語系、無限捲動、深色模式，涵蓋兩個網站"
+      ],
+      "technologies": [
+        [
+          "Next.js",
+          "TypeScript",
+          "Apple CloudKit"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    },
+    {
+      "id": "bibi-bot",
+      "name": "逼逼機器人（Discord Bot）",
+      "url": "https://github.com/SHUSHU010829/bibi-bot",
+      "website": "https://bibi.shushu.tw/",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "為 300+ 人 Discord 社群打造的多功能機器人",
+      "description": "為 300+ 人 Discord 社群打造的多功能機器人，穩定運行近兩年",
+      "features": [
+        "為 300+ 人 Discord 社群打造的多功能機器人，穩定運行近兩年",
+        "自動化社群治理（票務、投票審核、動態語音頻道、身份組），並排程推播限免遊戲、Twitch 開台與每日早安卡",
+        "設計金幣經濟與遊戲化系統（等級簽到、股市、挖礦、農場、世界王、公會），提升社群黏著度"
+      ],
+      "technologies": [
+        [
+          "Node.js",
+          "discord.js v14",
+          "MongoDB",
+          "Docker"
+        ],
+        [
+          "Next.js"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    },
+    {
+      "id": "nextread",
+      "name": "nextread 閱讀紀錄與推書系統",
+      "url": "https://github.com/SHUSHU010829/nextread",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "個人閱讀紀錄，並以 Claude 產生書籍推薦",
+      "description": "個人閱讀紀錄系統，串接 Google Books／Open Library 自動帶入書籍資料",
+      "features": [
+        "個人閱讀紀錄系統，串接 Google Books／Open Library 自動帶入書籍資料",
+        "以 Claude API 依閱讀評價產生書籍推薦"
+      ],
+      "technologies": [
+        [
+          "Next.js",
+          "Neon Postgres",
+          "Vercel Functions",
+          "Zod"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    },
+    {
+      "id": "obs-tool",
+      "name": "OBS Tool 直播工具",
+      "url": "https://github.com/SHUSHU010829/obs_tool",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "自用 Twitch 直播疊加工具組",
+      "description": "自用 Twitch 直播疊加工具：即時聊天室（含 7TV 表情、訂閱與 Raid 事件）、Spotify 正在播放 HUD、點歌歌單",
+      "features": [
+        "自用 Twitch 直播疊加工具：即時聊天室（含 7TV 表情、訂閱與 Raid 事件）、Spotify 正在播放 HUD、點歌歌單",
+        "以 SSE 即時推送歌單更新，並依專輯封面自動取色套用到介面"
+      ],
+      "technologies": [
+        [
+          "Next.js",
+          "TypeScript",
+          "tmi.js",
+          "MongoDB"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    }
+  ],
+  "education": [
+    {
+      "id": "feng-chia",
+      "institution": "Feng Chia University",
+      "institutionZh": "逢甲大學",
+      "degree": "資訊工程學系",
+      "startDate": "2019-09",
+      "endDate": "2023-06",
+      "location": "台灣台中",
+      "highlights": [
+        "逢甲 iOS Club 副社長兼社群經理（2020.09 – 2022.08）— 經營社群觸及 13,000+ 人，策劃並主辦 300+ 人參與的活動",
+        "iOS App 程式設計助教（2021.09 – 2021.12）— 以 Swift Playgrounds、Xcode 與 SwiftUI 教授學生程式基礎與 App 入門開發"
+      ]
+    }
+  ]
+}

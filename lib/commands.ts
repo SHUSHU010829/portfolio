@@ -13,7 +13,19 @@ export type Command = {
   keywords?: string[]
 }
 
-export function buildCommands(router: { push: (href: string) => void }): Command[] {
+type LanguageCommandOptions = {
+  /** Terminal-style label, e.g. `$ export LANG=zh_TW.UTF-8` */
+  label: string
+  /** Description written in the target language */
+  description: string
+  /** Switches to the other locale */
+  action: () => void
+}
+
+export function buildCommands(
+  router: { push: (href: string) => void },
+  language: LanguageCommandOptions,
+): Command[] {
   return [
     // Navigation
     {
@@ -116,6 +128,15 @@ export function buildCommands(router: { push: (href: string) => void }): Command
         const el = document.querySelector<HTMLButtonElement>('[aria-label="Toggle theme"]')
         el?.click()
       },
+    },
+
+    {
+      id: 'action-language',
+      label: language.label,
+      description: language.description,
+      category: 'Actions',
+      keywords: ['language', 'lang', 'locale', 'i18n', 'english', 'chinese', 'zh', 'en', '中文', '語言', '英文'],
+      action: language.action,
     },
 
     // External

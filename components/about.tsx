@@ -1,13 +1,16 @@
-import resumeData from "@/data/resume.json";
-import type { ResumeData } from "@/types/resume";
+import { getLocale } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getResume } from "@/lib/i18n/resume";
 
-const data = resumeData as ResumeData;
+export default async function About() {
+  const locale = await getLocale();
+  const dict = getDictionary(locale);
+  const data = getResume(locale);
 
-export default function About() {
   return (
     <section className="flex w-full flex-col gap-4">
       <h3 className="font-primary text-sm font-semibold text-primary">
-        {"//"} About
+        {"//"} {dict.sections.about}
       </h3>
       <div className="flex flex-col gap-5 border border-border bg-card p-6">
         <h4 className="font-primary text-sm font-semibold text-foreground">

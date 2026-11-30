@@ -137,15 +137,17 @@ export function formatDateRange(
 /**
  * Format a date range in the compact style used by the website's cards.
  * @example formatDateRangeCompact("2023-09", null) => "09.2023 – now"
+ * @example formatDateRangeCompact("2023-09", null, "至今") => "09.2023 – 至今"
  */
 export function formatDateRangeCompact(
   startDate: string,
-  endDate: string | null
+  endDate: string | null,
+  presentLabel = "now"
 ): string {
   const compact = (d: string) => {
     const [year, month] = d.split("-");
     return `${month}.${year}`;
   };
-  const end = endDate ? compact(endDate) : "now";
+  const end = endDate ? compact(endDate) : presentLabel;
   return `${compact(startDate)} – ${end}`;
 }

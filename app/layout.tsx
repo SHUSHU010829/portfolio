@@ -7,6 +7,9 @@ import { GlitchMode } from '@/components/EasterEgg/GlitchMode'
 import { TapiIdle } from '@/components/EasterEgg/TapiIdle'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { LocaleProvider } from '@/components/i18n/LocaleProvider'
+import { getLocale } from '@/lib/i18n/server'
+import { getDictionary } from '@/lib/i18n/dictionaries'
 import './globals.css'
 
 const jetbrainsMono = JetBrains_Mono({
@@ -27,26 +30,30 @@ const geist = Geist({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s | shu/dev',
-    default: 'shu/dev',
-  },
-  description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
-  metadataBase: new URL('https://shuyuan.tw'),
-  openGraph: {
-    title: 'shu/dev',
-    description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
-    url: 'https://shuyuan.tw',
-    siteName: 'shu/dev',
-    locale: 'zh_TW',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'shu/dev',
-    description: 'Frontend Engineer (UI/UX) — shuyuan.tw',
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = getDictionary(await getLocale())
+
+  return {
+    title: {
+      template: '%s | shu/dev',
+      default: 'shu/dev',
+    },
+    description: meta.description,
+    metadataBase: new URL('https://shuyuan.tw'),
+    openGraph: {
+      title: 'shu/dev',
+      description: meta.description,
+      url: 'https://shuyuan.tw',
+      siteName: 'shu/dev',
+      locale: meta.ogLocale,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'shu/dev',
+      description: meta.description,
+    },
+  }
 }
 
 const personJsonLd = {
@@ -61,13 +68,16 @@ const personJsonLd = {
   ],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = await getLocale()
+  const dict = getDictionary(locale)
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -82,9 +92,11 @@ export default function RootLayout({
           defaultTheme="dark"
           disableTransitionOnChange={false}
         >
-          <CommandPaletteProvider>
-            <div className="mx-auto max-w-[768px]">{children}</div>
-          </CommandPaletteProvider>
+          <LocaleProvider locale={locale} dict={dict}>
+            <CommandPaletteProvider>
+              <div className="mx-auto max-w-[768px]">{children}</div>
+            </CommandPaletteProvider>
+          </LocaleProvider>
           <ConsoleMessage />
           <GlitchMode />
           <TapiIdle />

@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import type { Locale } from '@/lib/i18n/config'
+import { getLocale } from '@/lib/i18n/server'
 
 type ProjectRow = {
   name: string
   date: string
   tag: string
-  description: string
+  description: Record<Locale, string>
   href: string
 }
 
@@ -13,49 +15,69 @@ const PROJECTS: ProjectRow[] = [
     name: 'dailyval-web',
     date: '2025',
     tag: 'Next.js',
-    description: 'Web for a 1M+ download Valorant iOS app, on CloudKit',
+    description: {
+      en: 'Web for a 1M+ download Valorant iOS app, on CloudKit',
+      'zh-TW': '百萬下載 Valorant iOS App 的網頁端，基於 CloudKit',
+    },
     href: '/work/dailyval',
   },
   {
     name: 'bibi-bot',
     date: '—',
     tag: 'Node.js',
-    description: 'Discord bot for a 300+ member community',
+    description: {
+      en: 'Discord bot for a 300+ member community',
+      'zh-TW': '為 300+ 人社群打造的 Discord 機器人',
+    },
     href: '/play/discord-bot',
   },
   {
     name: 'nextread',
     date: '—',
     tag: 'Next.js',
-    description: 'Reading log with Claude API book recommendations',
+    description: {
+      en: 'Reading log with Claude API book recommendations',
+      'zh-TW': '閱讀紀錄，以 Claude API 推薦書籍',
+    },
     href: 'https://github.com/SHUSHU010829/nextread',
   },
   {
     name: 'obs-tool',
     date: '—',
     tag: 'Next.js',
-    description: 'Twitch overlays: live chat, Spotify HUD, song requests',
+    description: {
+      en: 'Twitch overlays: live chat, Spotify HUD, song requests',
+      'zh-TW': 'Twitch 疊加工具：聊天室、Spotify HUD、點歌',
+    },
     href: 'https://github.com/SHUSHU010829/obs_tool',
   },
   {
     name: 'vinyl-component',
     date: '2024',
     tag: 'CSS',
-    description: 'Pure CSS spinning vinyl record',
+    description: {
+      en: 'Pure CSS spinning vinyl record',
+      'zh-TW': '純 CSS 旋轉黑膠唱片',
+    },
     href: '/play/vinyl',
   },
   {
     name: 'css-overlay',
     date: '2024',
     tag: 'CSS',
-    description: 'Backdrop blur compositing exploration',
+    description: {
+      en: 'Backdrop blur compositing exploration',
+      'zh-TW': '背景模糊合成效果實驗',
+    },
     href: '/play/overlay',
   },
 ]
 
 const PERMS = 'drwxr-xr-x'
 
-export default function Projects() {
+export default async function Projects() {
+  const locale = await getLocale()
+
   return (
     <section className="flex w-full flex-col gap-4">
       <h3 className="font-mono text-sm font-semibold text-accent">
@@ -97,7 +119,7 @@ export default function Projects() {
 
             {/* description */}
             <span className="font-mono text-xs text-fg-subtle truncate">
-              {p.description}
+              {p.description[locale]}
             </span>
           </Link>
         ))}

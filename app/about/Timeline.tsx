@@ -3,44 +3,11 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { cn } from '@/lib/utils'
-
-const EVENTS = [
-  {
-    year: '2019',
-    label: 'Feng Chia University',
-    desc: 'Started B.S. in Information Engineering and Computer Science.',
-  },
-  {
-    year: '2020',
-    label: 'iOS Club',
-    desc: 'Vice President & Social Media Manager. Community reach 13,000+, events with 300+ participants.',
-  },
-  {
-    year: '2022',
-    label: 'SoftMobile',
-    href: '/work/softmobile',
-    desc: 'Frontend intern. React + React Native; offered a full-time position at the end.',
-  },
-  {
-    year: '2023',
-    label: 'Relianz',
-    href: '/work/relianz',
-    desc: 'Sole frontend engineer. Two B2B SaaS products from 0 to 1, 600+ business clients.',
-  },
-  {
-    year: '2025',
-    label: 'DailyVal',
-    href: '/work/dailyval',
-    desc: 'Sole web engineer for a 1M+ download Valorant iOS app. Apple CloudKit meets Next.js.',
-  },
-  {
-    year: '2026',
-    label: '?',
-    desc: 'Next chapter. Open to interesting problems.',
-  },
-]
+import { useLocale } from '@/components/i18n/LocaleProvider'
 
 export function Timeline() {
+  const { dict } = useLocale()
+  const events = dict.about.timeline
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -58,7 +25,7 @@ export function Timeline() {
         />
       </div>
 
-      {EVENTS.map((event, i) => (
+      {events.map((event, i) => (
         <motion.div
           key={event.year}
           className="flex gap-6 py-5"

@@ -52,7 +52,7 @@ export function NowPlaying() {
     return (
       <div className="flex min-w-0 items-center gap-2" aria-live="polite" aria-atomic="true">
         <div className="h-2 w-2 shrink-0 rounded-full bg-muted-foreground/40 animate-pulse" />
-        <span className="font-primary text-sm text-muted-foreground">
+        <span className="truncate font-primary text-sm text-muted-foreground">
           Loading…
         </span>
       </div>
@@ -63,7 +63,7 @@ export function NowPlaying() {
     return (
       <div className="flex min-w-0 items-center gap-2" aria-live="polite" aria-atomic="true">
         <div className="h-2 w-2 shrink-0 rounded-full bg-muted-foreground/50" />
-        <span className="font-primary text-sm text-muted-foreground">
+        <span className="truncate font-primary text-sm text-muted-foreground">
           Not Playing
         </span>
       </div>

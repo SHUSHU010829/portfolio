@@ -5,15 +5,19 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'motion/react'
-import resumeData from '@/data/resume.json'
-import type { ResumeData, ExperienceEntry } from '@/types/resume'
+import type { ExperienceEntry } from '@/types/resume'
 import { formatDateRangeCompact } from '@/types/resume'
+import { useLocale } from '@/components/i18n/LocaleProvider'
+import { formatMessage } from '@/lib/i18n/format'
 
-const data = resumeData as ResumeData
+type ExperienceProps = {
+  /** Localized experience entries from the resume data */
+  experiences: ExperienceEntry[]
+}
 
-export default function Experience() {
+export default function Experience({ experiences }: ExperienceProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
-  const experiences = data.experience
+  const { dict } = useLocale()
 
   const toggleExpand = (idx: number) => {
     setExpandedIndex(expandedIndex === idx ? null : idx)
@@ -22,7 +26,7 @@ export default function Experience() {
   return (
     <section className="flex w-full flex-col gap-6">
       <h3 className="font-mono text-sm font-semibold text-accent">
-        {'// '}Experience
+        {'// '}{dict.sections.experience}
       </h3>
       <div className="flex flex-col gap-4">
         {experiences.map((exp, idx) => (
@@ -47,8 +51,12 @@ function ExperienceCard({
   isExpanded: boolean
   onToggle: () => void
 }) {
+  const { locale, dict } = useLocale()
+  // Lead with the name in the reader's language, e.g. "友信創新 Relianz"
   const displayCompany = exp.companyZh
-    ? `${exp.company} ${exp.companyZh}`
+    ? locale === 'zh-TW'
+      ? `${exp.companyZh} ${exp.company}`
+      : `${exp.company} ${exp.companyZh}`
     : exp.company
 
   return (
@@ -59,7 +67,7 @@ function ExperienceCard({
           <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-bg-elevated border border-border p-1">
             <Image
               src={exp.logo}
-              alt={`${exp.company} logo`}
+              alt={formatMessage(dict.experience.logoAlt, { company: exp.company })}
               width={24}
               height={24}
               loading="lazy"
@@ -99,7 +107,11 @@ function ExperienceCard({
             <span className="shrink-0">{exp.employmentType}</span>
             <span className="shrink-0">|</span>
             <span className="shrink-0">
-              {formatDateRangeCompact(exp.startDate, exp.endDate)}
+              {formatDateRangeCompact(
+                exp.startDate,
+                exp.endDate,
+                dict.experience.present
+              )}
             </span>
           </div>
         </div>
@@ -107,7 +119,7 @@ function ExperienceCard({
           onClick={onToggle}
           className="flex-shrink-0 cursor-pointer text-fg-muted transition-colors duration-fast hover:text-fg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
           aria-expanded={isExpanded}
-          aria-label="Toggle details"
+          aria-label={dict.experience.toggleDetails}
         >
           <motion.div
             animate={{ rotate: isExpanded ? 180 : 0 }}

@@ -5,9 +5,11 @@ import { motion, useMotionValue, useTransform, animate, type MotionValue } from 
 import { events } from '@/lib/analytics'
 import { TypeAnimation } from '@/components/terminal/TypeAnimation'
 import { TerminalCursor } from '@/components/terminal/TerminalCursor'
+import { useLocale } from '@/components/i18n/LocaleProvider'
 import { NoiseBackground } from './NoiseBackground'
 
 export function Hero() {
+  const { dict } = useLocale()
   const [replayKey, setReplayKey] = useState(0)
   const [titleDone, setTitleDone] = useState(false)
 
@@ -60,11 +62,11 @@ export function Hero() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        title="Click to replay"
+        title={dict.hero.replayTitle}
         role="button"
         tabIndex={0}
         onKeyDown={e => e.key === 'Enter' && handleTitleClick()}
-        aria-label="shu/dev — click to replay animation"
+        aria-label={dict.hero.replayAria}
       >
         <TypeAnimation
           key={replayKey}
@@ -82,13 +84,14 @@ export function Hero() {
       {/* Subtitle */}
       <p className="font-mono text-center text-base text-fg-muted">
         <TypeAnimation
-          key={`sub-${replayKey}`}
+          // Re-key on subtitle change so a locale switch retypes the new copy
+          key={`sub-${replayKey}-${dict.hero.subtitle}`}
           delay={600}
           duration={50}
           startOnView={false}
           showCursor={false}
         >
-          Frontend Engineer (UI/UX)
+          {dict.hero.subtitle}
         </TypeAnimation>
       </p>
 
@@ -98,11 +101,11 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        aria-label="Press backtick to open CLI"
+        aria-label={dict.hero.hintAria}
       >
-        Press{' '}
+        {dict.hero.hintBefore}{' '}
         <kbd className="rounded border border-border px-1 py-0.5 text-[10px]">`</kbd>
-        {' '}to open CLI
+        {' '}{dict.hero.hintAfter}
       </motion.p>
     </section>
   )

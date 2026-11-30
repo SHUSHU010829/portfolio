@@ -1,8 +1,7 @@
 import { Github, Linkedin, Twitter, Mail, type LucideIcon } from "lucide-react";
-import resumeData from "@/data/resume.json";
-import type { ResumeData } from "@/types/resume";
-
-const data = resumeData as ResumeData;
+import { getLocale } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getResume } from "@/lib/i18n/resume";
 
 // Map network name to icon component
 const NETWORK_ICONS: Record<string, LucideIcon> = {
@@ -11,7 +10,11 @@ const NETWORK_ICONS: Record<string, LucideIcon> = {
   Twitter: Twitter,
 };
 
-export default function SocialLinks() {
+export default async function SocialLinks() {
+  const locale = await getLocale();
+  const dict = getDictionary(locale);
+  const data = getResume(locale);
+
   const links = [
     ...data.basics.profiles.map((profile) => ({
       icon: NETWORK_ICONS[profile.network] || Mail,
@@ -28,7 +31,7 @@ export default function SocialLinks() {
   return (
     <section className="flex w-full flex-col gap-4">
       <h3 className="font-primary text-sm font-semibold text-primary">
-        {"//"} Social Links
+        {"//"} {dict.sections.socialLinks}
       </h3>
       <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
         {links.map((link) => (

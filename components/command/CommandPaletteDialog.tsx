@@ -9,6 +9,8 @@ import { useCommandPalette } from './useCommandPalette'
 import { CommandItem } from './CommandItem'
 import { CommandGroup } from './CommandGroup'
 import { cn } from '@/lib/utils'
+import { useLocale } from '@/components/i18n/LocaleProvider'
+import { useSwitchLocale } from '@/components/i18n/useSwitchLocale'
 
 const CATEGORY_ORDER: CommandCategory[] = ['Navigation', 'Actions', 'External', 'System']
 
@@ -19,7 +21,17 @@ export default function CommandPaletteDialog() {
   const prefersReducedMotion = useReducedMotion()
   const router = useRouter()
 
-  const commands = useMemo(() => buildCommands({ push: router.push }), [router])
+  const { dict } = useLocale()
+  const { toggleLocale } = useSwitchLocale()
+
+  const commands = useMemo(
+    () =>
+      buildCommands(
+        { push: router.push },
+        { ...dict.palette.switchLanguage, action: toggleLocale },
+      ),
+    [router, dict, toggleLocale],
+  )
 
   const visibleCommands = useMemo(() => {
     const showHidden = query.toLowerCase().includes('sudo')
