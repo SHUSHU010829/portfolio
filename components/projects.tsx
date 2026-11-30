@@ -10,25 +10,32 @@ type ProjectRow = {
 
 const PROJECTS: ProjectRow[] = [
   {
-    name: 'design-system-relianz',
-    date: '2024',
-    tag: 'React',
-    description: 'Dual-brand component library for FinTech',
-    href: '/work/relianz',
-  },
-  {
-    name: 'dailyval-social',
+    name: 'dailyval-web',
     date: '2025',
     tag: 'Next.js',
-    description: 'Valorant community app on CloudKit',
+    description: 'Web for a 1M+ download Valorant iOS app, on CloudKit',
     href: '/work/dailyval',
   },
   {
-    name: 'softmobile-internship',
-    date: '2022',
-    tag: 'React Native',
-    description: 'Mobile dev internship at telecom company',
-    href: '/work/softmobile',
+    name: 'bibi-bot',
+    date: '—',
+    tag: 'Node.js',
+    description: 'Discord bot for a 300+ member community',
+    href: '/play/discord-bot',
+  },
+  {
+    name: 'nextread',
+    date: '—',
+    tag: 'Next.js',
+    description: 'Reading log with Claude API book recommendations',
+    href: 'https://github.com/SHUSHU010829/nextread',
+  },
+  {
+    name: 'obs-tool',
+    date: '—',
+    tag: 'Next.js',
+    description: 'Twitch overlays: live chat, Spotify HUD, song requests',
+    href: 'https://github.com/SHUSHU010829/obs_tool',
   },
   {
     name: 'vinyl-component',
@@ -36,13 +43,6 @@ const PROJECTS: ProjectRow[] = [
     tag: 'CSS',
     description: 'Pure CSS spinning vinyl record',
     href: '/play/vinyl',
-  },
-  {
-    name: 'discord-valorant-bot',
-    date: '2023',
-    tag: 'Node.js',
-    description: 'Rank tracking slash-command bot',
-    href: '/play/discord-bot',
   },
   {
     name: 'css-overlay',
@@ -67,6 +67,7 @@ export default function Projects() {
           <Link
             key={p.name}
             href={p.href}
+            {...(p.href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
             className="group flex items-baseline gap-0 rounded px-2 py-1.5 transition-colors duration-fast hover:bg-bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent -mx-2"
           >
             {/* indicator */}

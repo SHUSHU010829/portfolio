@@ -1,83 +1,60 @@
 ---
 slug: relianz
-title: "Relianz Design System"
-subtitle: "Dual-brand component library for FinTech products"
-role: "Frontend Engineer"
-year: "2024"
+title: "Relianz — Easytax & Company Registration"
+subtitle: "Two B2B SaaS products built from 0 to 1 as the sole frontend engineer"
+role: "Frontend Engineer (UI/UX)"
+year: "2023–now"
 status: "published"
 order: 1
-stack: ["React", "TypeScript", "Tailwind CSS", "Storybook", "Go"]
+stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Go", "MySQL"]
 coverImage: "/images/relianz/cover.png"
-description: "Building a unified design system to support two concurrent FinTech products at Relianz 友信創新."
+description: "Building a company-registration platform and the Easytax cloud accounting product at Relianz 友信創新 — from UI design and specs to the subscription payment backend."
 ---
 
 ## Context
 
-Relianz operates two distinct FinTech products — an automated business registration platform and a cloud accounting system. Both products share a frontend stack (Next.js + Tailwind CSS) but had diverged visual languages due to independent feature development.
+Relianz 友信創新 builds B2B SaaS for company registration and cloud accounting (Easytax). The engineering team is two people: one frontend, one backend. I'm the frontend.
 
-The challenge: maintain two products solo during a team restructuring period while simultaneously improving design consistency and developer velocity.
-
-The inspiration was Revolut's internal design system architecture — a token-first approach where brand identity lives entirely in CSS custom properties, not in component logic.
+That meant two products and their admin back offices, built from 0 to 1, with me as the sole owner of all frontend development and maintenance since year two. Together they have served 100+ Easytax businesses and 500+ company-registration clients, with 70 businesses subscribed to Easytax today.
 
 ## Process
 
-**Research phase (2 weeks):**
-- Audited all existing UI components across both products
-- Mapped shared patterns: forms, tables, status indicators, navigation
-- Identified brand divergence points: color palettes, border radius, typography scale
+**Product direction → spec → build**
 
-**Token design:**
-- Extracted 40+ color tokens as OKLCH variables (perceptually uniform across brands)
-- Created semantic aliases (`--color-primary`, `--color-surface`) that resolve differently per brand context
-- Documented token decisions in a shared Notion page
+New products and initiatives start as conversations with the CEO. From there I design the requirements and the UI, then write the spec the backend builds from. Nearly all of the company's later product lines came out of this process — which means the frontend engineer is also where product decisions get written down.
 
-**Component library:**
-- Built 30+ reusable components in isolation (Button, Input, Table, Dialog, etc.)
-- Each component accepts only token-based styling — no hardcoded hex values
-- Wrote unit tests for interactive components
+**Design and implementation in one pair of hands**
 
-**Documentation:**
-- Storybook setup with brand-switch addon
-- Component API documented with JSDoc
+Because I design the interfaces myself, there's no hand-off gap between Figma and code: the same person decides what a screen should do and how it's built.
+
+**Working with AI tools**
+
+I brought AI tools into the workflow for writing specs, tests, and refactoring. To keep generated and hand-written code consistent, I set up a `design.md` development standard that new work follows, and used it to guide an incremental, piece-by-piece refactor of the existing system.
 
 ## Technical Highlights
 
-**Color token extraction:**
+**Subscription payments, end to end**
 
-The key insight was separating *what the color is* from *where it's used*. Each brand has its own token file that maps semantic names to OKLCH values. Switching brands is a single CSS class change.
+Easytax needed to become a subscription product. I built the whole payment flow myself:
 
-**Tailwind config:**
+- MySQL database
+- Go API integrating ECPay (綠界) for subscription payments
+- Frontend integration
 
-```js
-// tailwind.config.ts
-colors: {
-  primary: 'var(--color-primary)',
-  surface: 'var(--color-surface)',
-  // ...
-}
-```
+This turned Easytax into a subscription revenue product and laid the revenue foundation for the company's move from losses to stable operations.
 
-This means component code never references specific colors — only semantic names. Brand-switching requires zero component changes.
+**Tax calculation engine**
 
-**Virtual List optimization:**
-
-One accounting table rendered 5000+ rows. Replaced naive `Array.map` rendering with a windowed virtual list, achieving a 70%+ performance improvement (measured via React DevTools profiler).
+Accounting is where precision matters most. I designed and built the tax calculation engine covering receipt entry, payroll slips, and labor remuneration slips, feeding the downstream tax filing workflow. It processes nearly 10,000 receipts per month.
 
 ## Results
 
-- **30+ components** covering ~90% of both products' UI needs
-- **70%+ performance improvement** on the core accounting table
-- **100+ enterprise clients** onboarded during the restructuring period
-- Product reached profitability in 2024, processing 10K+ monthly vouchers
+- **2 SaaS products + admin back offices** built from 0 to 1
+- **600+ business clients** served (100+ Easytax, 500+ company registration)
+- **70** active Easytax subscribers
+- **~10,000 receipts / month** through the tax engine
+- Subscription revenue that underpins the company's stable operations
 
 ## Reflection
 
-**What I'd do differently:**
-
-The Storybook documentation started late — ideally it would be built in parallel with the components, not after. Documentation debt is real.
-
-**Next steps (if continuing):**
-
-- Migrate to a monorepo structure (Turborepo) to allow version-pinned consumption per product
-- Add visual regression testing (Chromatic)
-- Extract design tokens to a JSON source of truth (Style Dictionary)
+On a two-person team, the bottleneck isn't typing speed — it's how clearly the work is defined. Writing specs and a shared `design.md` standard did more for consistency than any single refactor, and it's what made it practical to bring AI tools into day-to-day development without the codebase drifting.

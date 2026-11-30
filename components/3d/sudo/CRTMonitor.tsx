@@ -11,13 +11,13 @@ const CRT_SCREENS = [
       'Shuyuan Chuang',
       'Frontend Engineer',
       'Taipei, Taiwan',
-      'iOS → Web journey',
+      'B2B SaaS, built 0 → 1',
     ],
   },
   {
     title: 'cat passions.txt',
     lines: [
-      '- Design systems',
+      '- Product UI design',
       '- Terminal aesthetics',
       '- 3D on the web',
       '- Valorant (elo: iron 1)',

@@ -13,7 +13,7 @@
 | 文案 | 說明 |
 |------|------|
 | `$ shu/dev` | 主標題（打字動畫） |
-| `Frontend Engineer` | 副標題 |
+| `Frontend Engineer (UI/UX)` | 副標題 |
 | `Press \` to open CLI` | CLI 提示文字 |
 
 ### Overview 區塊
@@ -34,7 +34,7 @@
 | 文案 | 說明 |
 |------|------|
 | `$ whoami` | 指令 label |
-| `Passionate developer focused on creating elegant solutions...` | 自我介紹段落（**這段要改**） |
+| 自我介紹段落 | 讀取 `data/resume.json` → `summary`，改 JSON 即可 |
 
 ### Projects 區塊
 
@@ -43,7 +43,7 @@
 | 文案 | 說明 |
 |------|------|
 | `$ ls -la ./projects` | 區塊標題 |
-| 六筆專案的 name / date / tag / description | 硬編碼在檔案頂端的 `PROJECTS` 陣列 |
+| 六筆專案的 name / date / tag / description | 硬編碼在檔案頂端的 `PROJECTS` 陣列（前四筆對應履歷 Projects） |
 
 ---
 
@@ -116,7 +116,7 @@ description: # 一行說明
 
 **`app/about/Timeline.tsx`**
 
-- 時間軸事件：`2020 NCCU`、`2022 SoftMobile`...，每筆有 `year`、`label`、`description`
+- 時間軸事件：`2019 Feng Chia University`、`2022 SoftMobile`...，每筆有 `year`、`label`、`description`
 - 硬編碼在元件頂端的 `EVENTS` 陣列，直接改
 
 **`app/about/Toolbox.tsx`**
@@ -180,7 +180,8 @@ description: # 一行說明
 | `nav-work` | `View case studies` |
 | `nav-about` | `About Shuyuan` |
 | `nav-stream` | `Twitch & Discord live status` |
-| `action-resume` | `Download resume` |
+| `action-resume` | `Download resume`（`/resume.pdf`，英文版） |
+| `action-resume-zh` | `Download resume (繁體中文)`（`/resume-zh.pdf`） |
 | `ext-github` | `github.com/SHUSHU010829` |
 | `ext-linkedin` | `linkedin.com/in/shuyuanchuang` |
 | `ext-email` | `shuyuan010829@gmail.com` |
@@ -216,7 +217,8 @@ description: # 一行說明
 | `experience[].company` | Experience 區塊公司名 |
 | `experience[].role` | Experience 區塊職稱 |
 | `experience[].highlights[]` | Experience 展開後的條列說明 |
-| `projects[].tagline` | Projects 區塊（目前改用 `projects.tsx` 靜態陣列，但 JSON 資料仍在） |
+| `summary` | 首頁 `$ whoami` 段落 |
+| `projects[]` | Typst PDF 的 Projects 區塊（`showOnResume: true`）；網站首頁仍用 `projects.tsx` 靜態陣列 |
 
 ---
 

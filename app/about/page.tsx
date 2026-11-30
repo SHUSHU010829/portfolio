@@ -32,24 +32,28 @@ export default function AboutPage() {
 
           <div className="flex flex-col gap-4 font-mono text-sm leading-relaxed text-fg-muted">
             <p>
-              I started in iOS. The early days were Swift UI, SwiftUI, and a lot of AutoLayout headaches —
-              but it taught me to think about interfaces at the component level before I ever touched CSS.
+              I studied Information Engineering at Feng Chia University and spent most of it in the
+              iOS Club — as vice president running its community and events, and as a TA teaching
+              SwiftUI basics. That&apos;s where I learned to think about interfaces at the component level.
             </p>
             <p>
-              The switch to frontend happened organically: I was building the web companion for a client's
-              iOS app (that's{' '}
+              My first frontend role was a year-long internship at SoftMobile, building React and
+              React Native interfaces; it ended with a full-time offer. Then I joined Relianz as the
+              only frontend engineer on a two-person team, building two B2B SaaS products from 0 to 1
+              that have served 600+ business clients.
+            </p>
+            <p>
+              The role grew past frontend: I design the product UI, shape new products with the CEO,
+              write the specs the backend builds from, and built the subscription payment backend
+              myself in Go. Design and engineering aren&apos;t separate disciplines for me — they&apos;re one loop.
+            </p>
+            <p>
+              On the side I build the web for{' '}
               <Link href="/work/dailyval" className="text-accent hover:text-accent-hover transition-colors duration-fast">
                 DailyVal
               </Link>
-              ), and realized the gap between what design hands off and what code produces is a design problem,
-              not an engineering one. That framing changed how I work.
-            </p>
-            <p>
-              I've been running design and engineering in parallel ever since — not as separate disciplines,
-              but as one loop. The constraint informs the interface; the interface reveals the constraint.
-            </p>
-            <p>
-              Currently based in Taipei. Open to remote-first roles and interesting problems.
+              , a Valorant iOS app with 1M+ downloads, plus community tools like a Discord bot and
+              Twitch overlays. Currently based in Taipei. Open to remote-first roles and interesting problems.
             </p>
           </div>
         </section>

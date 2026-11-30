@@ -2,18 +2,18 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "meta": {
     "version": "1.0",
-    "lastUpdated": "2026-04-21",
+    "lastUpdated": "2026-11-30",
     "note": "Single source of truth for resume data. Used by both the portfolio website and the Typst PDF template."
   },
   "basics": {
-    "name": "Shu-Yuan Chuang",
+    "name": "Shuyuan Chuang",
     "nameZh": "莊舒媛",
     "nickname": "SHUSHU",
-    "title": "Full-Stack Engineer",
+    "title": "Frontend Engineer (UI/UX)",
     "location": "Taipei, Taiwan",
     "locationTimezone": "Asia/Taipei",
     "email": "shuyuan010829@gmail.com",
-    "portfolio": "https://shuyuan.dev",
+    "portfolio": "https://www.shuyuan.tw",
     "profiles": [
       {
         "network": "GitHub",
@@ -24,15 +24,10 @@
         "network": "LinkedIn",
         "username": "shuyuanchuang",
         "url": "https://www.linkedin.com/in/shuyuanchuang"
-      },
-      {
-        "network": "Twitter",
-        "username": "shuyuan010829",
-        "url": "https://x.com/shuyuan010829"
       }
     ]
   },
-  "summary": "Full-stack engineer with 3+ years shipping production FinTech end-to-end. Built two 0-to-1 SaaS platforms at Relianz (Easytax + business registration) now serving 100+ enterprise subscribers and 500+ SMB clients. Stack: React, TypeScript, Next.js, Go. Owns features from schema design and API contracts to interaction detail and E2E tests.",
+  "summary": "Frontend engineer with 4 years of experience (including a 1-year internship), the last 3 in B2B SaaS owning frontend and UI/UX. Built two products from 0 to 1 that have served 600+ business clients. Specialized in React / Next.js with a UI design background; designs product interfaces in the current role and takes features from requirements and UI design through to launch. Shapes product direction with the CEO, writes specs for the backend, and independently built the subscription payment backend (Go, MySQL).",
   "skills": [
     {
       "category": "Frontend",
@@ -40,33 +35,33 @@
         "React",
         "Next.js",
         "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
-        "React Native"
+        "Tailwind CSS / SCSS"
       ]
     },
     {
       "category": "Backend",
-      "items": ["Go", "Node.js", "PostgreSQL", "RESTful API", "SSE"]
-    },
-    {
-      "category": "Testing & AI",
       "items": [
-        "Playwright",
-        "Vitest",
-        "Jest",
-        "Claude Code",
-        "Spec-Driven Development (SDD)",
-        "Apidog"
+        "Go",
+        "MySQL",
+        "RESTful API"
       ]
     },
     {
-      "category": "Tools",
-      "items": ["Git", "Figma", "Vercel", "Google Cloud", "PM2", "Ubuntu"]
+      "category": "Design & Product",
+      "items": [
+        "Figma",
+        "UI/UX design",
+        "Requirements and spec writing"
+      ]
     },
     {
-      "category": "Languages",
-      "items": ["Mandarin (native)", "English (conversational)"]
+      "category": "Other",
+      "items": [
+        "React Native",
+        "Flutter",
+        "Git",
+        "AI-assisted development tools"
+      ]
     }
   ],
   "experience": [
@@ -82,93 +77,148 @@
       "endDate": null,
       "location": "Taipei, Taiwan",
       "showStatus": true,
-      "subtitle": "FinTech SaaS platforms for business registration and cloud accounting (Easytax)",
+      "subtitle": "B2B SaaS platform for company registration and cloud accounting (Easytax) | 2-person engineering team (1 frontend, 1 backend), sole frontend engineer",
       "highlights": [
-        "Built two SaaS products from 0 to 1 alongside matching admin back-offices, then became sole frontend owner after the first year — now serving 100+ enterprise Easytax subscribers and 500+ business registration clients",
-        "Designed and built a precision tax calculation engine for voucher logging, salary slips, and labor payment forms feeding downstream tax filings",
-        "Delivered full-stack subscription payment flow with Go + ECPay, turning Easytax into a recurring-revenue product",
-        "Introduced a Spec-Driven Development workflow with Claude Code, incrementally refactoring legacy code into a layered architecture (Logic / Validation / UI / Service) during feature work",
-        "Established E2E testing with Playwright and bilingual component documentation, adopted as team standards"
+        "Built two SaaS products and their admin back offices from 0 to 1; sole owner of all frontend development and maintenance since year two. Served 100+ Easytax businesses and 500+ company-registration clients in total, with 70 active Easytax subscribers today",
+        "Independently built the subscription payment system end to end, from the MySQL database and Go API with ECPay integration to the frontend, turning Easytax into a subscription revenue product and laying the revenue foundation for the company's move from losses to stable operations",
+        "Shaped every new product and initiative with the CEO, then designed the requirements and UI and wrote specs for backend development; nearly all of the company's later product lines were built through this process",
+        "Designed and built the tax calculation engine covering receipt entry, payroll slips, and labor remuneration slips, feeding the tax filing workflow; processes nearly 10,000 receipts per month",
+        "Introduced AI tools into the workflow for writing specs, tests, and refactoring; set up a design.md development standard so new work follows the spec consistently, and refactored the existing system incrementally guided by documentation"
       ],
       "technologies": [
-        "TypeScript",
-        "Next.js",
         "React",
-        "Go",
-        "Tailwind CSS",
-        "Playwright",
-        "AI-driven Development"
-      ]
-    },
-    {
-      "id": "dailyval",
-      "company": "DailyVal",
-      "companyUrl": "https://dailyval.com",
-      "logo": null,
-      "role": "Frontend Contractor",
-      "employmentType": "Contract",
-      "startDate": "2025-10",
-      "endDate": null,
-      "location": "Remote",
-      "showStatus": true,
-      "subtitle": "Web presence for DailyVal, a Valorant community iOS app with 1M+ downloads",
-      "highlights": [
-        "Designed and shipped social.dailyval.com end-to-end, extending the native iOS community to the web via Apple CloudKit as the backend of record",
-        "Following the launch, was trusted to take over the main dailyval.com marketing site and rebuild it from the ground up",
-        "Implemented i18n multi-language support, infinite scroll, and system-synced dark mode as the sole web engineer on both properties"
-      ],
-      "technologies": [
         "Next.js",
         "TypeScript",
-        "Apple CloudKit",
-        "Radix UI",
-        "Framer Motion"
+        "Tailwind CSS",
+        "Go",
+        "MySQL",
+        "ECPay",
+        "Figma"
       ]
     },
     {
       "id": "softmobile",
       "company": "SoftMobile Technology Corporation",
-      "companyZh": "精誠隨想",
+      "companyZh": "精誠科技",
       "companyUrl": "https://www.softmobile.com.tw/",
       "logo": "/softmobile.png",
       "role": "Frontend Intern",
-      "employmentType": "Full-time",
+      "employmentType": "Internship",
       "startDate": "2022-07",
       "endDate": "2023-08",
       "location": "Taipei, Taiwan",
       "showStatus": false,
       "subtitle": null,
       "highlights": [
-        "Revamped account management and testing systems; built cross-platform mobile apps with React Native serving Android and iOS from a shared codebase",
-        "Managed application state with Redux and React Hooks; integrated RESTful APIs across web and mobile clients"
+        "Revamped a legacy social network website UI, built a medication quiz system, and built account management features for 2 systems",
+        "Built RWD websites and cross-platform app UIs with React and React Native, using Redux for state management and integrating RESTful APIs",
+        "Offered a full-time position at the end of the internship"
       ],
-      "technologies": ["React Native", "Redux", "React Hooks", "RESTful API"]
+      "technologies": [
+        "React",
+        "React Native",
+        "Redux",
+        "RESTful API"
+      ]
     }
   ],
   "projects": [
     {
-      "id": "dailyval-social",
-      "name": "DailyVal Social",
-      "url": "https://social.dailyval.com",
+      "id": "dailyval-web",
+      "name": "DailyVal Web",
+      "url": "https://dailyval.com/zh-TW",
       "startDate": "2025-10",
       "endDate": null,
-      "tagline": "A modern social platform for the DailyVal iOS ecosystem",
-      "description": "A modern social platform designed for iOS App ecosystem with Apple CloudKit as backend storage solution. Features seamless iCloud integration, multi-language support, and responsive design.",
+      "tagline": "Web development for a Valorant community iOS app with over 1 million downloads",
+      "description": "Web development for a Valorant community iOS app with over 1 million downloads",
       "features": [
-        "Apple CloudKit Integration - Native iOS ecosystem support",
-        "Internationalization - Multi-language interface",
-        "Modern UI/UX - Radix UI + Tailwind CSS design system",
-        "Responsive Design - Perfect for desktop, tablet, and mobile",
-        "Dark Mode - System-level theme switching",
-        "Infinite Scroll - Smooth content loading experience"
+        "Independently designed and built social.dailyval.com on Apple CloudKit, extending the native iOS community to the web",
+        "After the first launch, was trusted to rebuild the brand website dailyval.com",
+        "As the sole web engineer, implemented i18n, infinite scroll, and dark mode across both sites"
       ],
       "technologies": [
-        ["Next.js", "TypeScript", "React", "Apple CloudKit"],
-        ["Tailwind CSS", "Radix UI", "Framer Motion"]
+        [
+          "Next.js",
+          "TypeScript",
+          "Apple CloudKit"
+        ]
       ],
       "showOnWebsite": true,
-      "showOnResume": false,
-      "relatedExperienceId": "dailyval"
+      "showOnResume": true
+    },
+    {
+      "id": "bibi-bot",
+      "name": "BiBi Bot (Discord Bot)",
+      "url": "https://github.com/SHUSHU010829/bibi-bot",
+      "website": "https://bibi.shushu.tw/",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "Multi-purpose bot for a 300+ member Discord community",
+      "description": "Multi-purpose bot built for a 300+ member Discord community, running reliably for nearly two years",
+      "features": [
+        "Multi-purpose bot built for a 300+ member Discord community, running reliably for nearly two years",
+        "Automates community management (tickets, voting and review, dynamic voice channels, roles) and schedules posts for free game deals, Twitch go-live alerts, and daily morning cards",
+        "Designed a coin economy and gamification system (level check-ins, stock market, mining, farming, world bosses, guilds) to drive community engagement"
+      ],
+      "technologies": [
+        [
+          "Node.js",
+          "discord.js v14",
+          "MongoDB",
+          "Docker"
+        ],
+        [
+          "Next.js"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    },
+    {
+      "id": "nextread",
+      "name": "nextread: Reading Log and Book Recommendations",
+      "url": "https://github.com/SHUSHU010829/nextread",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "Personal reading log with Claude-powered book recommendations",
+      "description": "Personal reading log that pulls book data automatically from Google Books / Open Library",
+      "features": [
+        "Personal reading log that pulls book data automatically from Google Books / Open Library",
+        "Generates book recommendations from reading ratings with the Claude API"
+      ],
+      "technologies": [
+        [
+          "Next.js",
+          "Neon Postgres",
+          "Vercel Functions",
+          "Zod"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
+    },
+    {
+      "id": "obs-tool",
+      "name": "OBS Tool: Streaming Overlays",
+      "url": "https://github.com/SHUSHU010829/obs_tool",
+      "startDate": null,
+      "endDate": null,
+      "tagline": "Personal Twitch streaming overlay toolkit",
+      "description": "Personal Twitch streaming overlay toolkit: live chat (7TV emotes, subscription and raid events), Spotify now-playing HUD, and song request list",
+      "features": [
+        "Personal Twitch streaming overlay toolkit: live chat (7TV emotes, subscription and raid events), Spotify now-playing HUD, and song request list",
+        "Pushes song list updates in real time over SSE and extracts colors from album art to theme the UI"
+      ],
+      "technologies": [
+        [
+          "Next.js",
+          "TypeScript",
+          "tmi.js",
+          "MongoDB"
+        ]
+      ],
+      "showOnWebsite": true,
+      "showOnResume": true
     }
   ],
   "education": [
@@ -176,14 +226,13 @@
       "id": "feng-chia",
       "institution": "Feng Chia University",
       "institutionZh": "逢甲大學",
-      "degree": "B.S. in Engineering and Computer Science",
+      "degree": "B.S. in Information Engineering and Computer Science",
       "startDate": "2019-09",
       "endDate": "2023-06",
       "location": "Taichung, Taiwan",
       "highlights": [
-        "GPA: 4.1 / 4.3",
-        "Vice Director of iOSClub — ran weekly workshops teaching Swift Playgrounds and SwiftUI fundamentals",
-        "Teaching Assistant, iOS App Programming course (Sep 2021 – Dec 2021)"
+        "Vice President & Social Media Manager, Feng Chia iOS Club (Sep 2020 – Aug 2022) — ran social media reaching 13,000+ people; planned and hosted events with 300+ participants",
+        "Teaching Assistant, iOS App Programming (Sep 2021 – Dec 2021) — taught programming fundamentals and introductory app development with Swift Playgrounds, Xcode, and SwiftUI"
       ]
     }
   ]

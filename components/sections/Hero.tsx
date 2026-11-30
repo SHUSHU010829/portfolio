@@ -88,7 +88,7 @@ export function Hero() {
           startOnView={false}
           showCursor={false}
         >
-          Frontend Engineer
+          Frontend Engineer (UI/UX)
         </TypeAnimation>
       </p>
 
